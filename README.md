@@ -4,8 +4,8 @@ This solution contains a C# ASP.NET Core API and an Angular UI. The API reads da
 
 ## Prerequisites
 
-- .NET 8 SDK or later
-- Node.js 20 or later
+- .NET 11 SDK
+- Node.js 24.15 or later (or 22.22.3 or later)
 - npm
 - Angular CLI (optional; `npm start` can use the local CLI)
 
