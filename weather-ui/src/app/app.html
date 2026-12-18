@@ -1,0 +1,59 @@
+<main class="weather-app">
+  <h1>Dallas Historical Weather</h1>
+
+  @if (loading()) {
+    <p class="status" role="status">Loading weather data...</p>
+  } @else {
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    } @else {
+      <div class="toolbar">
+        <button type="button" (click)="toggleSort()">
+          Sort date {{ ascending() ? 'ascending' : 'descending' }}
+        </button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Min temperature</th>
+              <th>Max temperature</th>
+              <th>Precipitation</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (entry of entries(); track entry.date) {
+              <tr
+                (click)="selectEntry(entry)"
+                [class.selected]="selected()?.date === entry.date">
+                <td>{{ entry.date }}</td>
+                <td>{{ formatValue(entry.minTemperature, '°C') }}</td>
+                <td>{{ formatValue(entry.maxTemperature, '°C') }}</td>
+                <td>{{ formatValue(entry.precipitation, 'mm') }}</td>
+                <td>
+                  @if (entry.status === 'error') {
+                    <span class="error-text">{{ entry.error }}</span>
+                  } @else {
+                    <span>OK</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (selected(); as detail) {
+        <section class="details" aria-live="polite">
+          <h2>Details for {{ detail.date }}</h2>
+          <p>
+            {{ detail.error ?? 'Weather values loaded successfully.' }}
+          </p>
+        </section>
+      }
+    }
+  }
+</main>
